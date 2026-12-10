@@ -1,0 +1,59 @@
+## Input and output paths (PACE OCI L1B .nc file)
+inputfile=PACE_OCI.20240719T163130.L1B.V3.nc
+output=output/oci
+
+## L2W output parameters (~1.2 km native spatial resolution)
+l2w_parameters=Rrs_*
+
+## Atmospheric correction (DSF) and sunglint removal
+atmospheric_correction=True
+atmospheric_correction_method=dark_spectrum
+dsf_aot_estimate=tiled
+#Quinten suggested using a different wave range for PACE
+dsf_wave_range=850,890 
+dsf_residual_glint_correction=True
+dsf_residual_glint_correction_method=default
+dsf_residual_glint_wave_range=1500,2300
+
+#Quinten suggested apply the Gain = T
+gain=True
+
+## Ancillary data and cirrus correction
+ancillary_data=True
+min_tgas_aot=0.85
+cirrus_correction=True
+cirrus_range=1350,1390
+cirrus_g_vnir=1.0
+cirrus_g_swir=1.0
+
+## Land, cloud, cirrus, and negative reflectance masking
+l2w_mask=True
+l2w_mask_wave=1600
+l2w_mask_threshold=0.0215
+l2w_mask_water_parameters=True
+l2w_mask_negative_rhow=True
+l2w_mask_negative_wave_range=400,900
+l2w_mask_cirrus=True
+l2w_mask_cirrus_threshold=0.005
+l2w_mask_cirrus_wave=1373
+
+## Memory management
+l2w_data_in_memory=False
+
+## Output reprojection to regular grid 
+output_projection=True
+
+## Cropping the study area 
+limit=-28.90,-48.80,-27.90,-48.08
+
+## NetCDF and RGB figure outputs
+output_geolocation=True
+output_geometry=True
+rgb_rhot=False
+rgb_rhos=True
+l2r_export_geotiff=False
+l2w_export_geotiff=False
+
+## Intermediate file cleanup
+delete_acolite_run_text_files=True
+l1r_delete_netcdf=True

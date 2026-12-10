@@ -1,0 +1,59 @@
+## Input and output paths
+inputfile=S2B_MSIL1C_20240719T131249_N0510_R138_T22JGP_20240719T162938.SAFE 
+output=output/s2
+
+## L2W output parameters and spatial resolution
+l2w_parameters=Rrs_*
+s2_target_res=20
+
+## Atmospheric correction (DSF) and sunglint removal
+atmospheric_correction=True
+atmospheric_correction_method=dark_spectrum
+dsf_aot_estimate=tiled
+dsf_residual_glint_correction=True
+dsf_residual_glint_correction_method=default
+dsf_residual_glint_wave_range=1500,2400
+
+
+## Ancillary data and cirrus correction
+ancillary_data=True
+min_tgas_aot=0.85
+cirrus_correction=True
+cirrus_range=1350,1390
+cirrus_g_vnir=1.0
+cirrus_g_swir=1.0
+
+
+## Land, cloud, cirrus, and negative reflectance masking
+l2w_mask=True
+l2w_mask_wave=1600
+l2w_mask_threshold=0.0215
+l2w_mask_water_parameters=True
+l2w_mask_negative_rhow=True
+l2w_mask_negative_wave_range=400,900
+l2w_mask_cirrus=True
+l2w_mask_cirrus_threshold=0.005
+l2w_mask_cirrus_wave=1373
+
+## Memory management 
+l2w_data_in_memory=False
+
+## Output projection
+output_projection=True
+
+
+## Crop the study area 
+limit=-28.90,-48.80,-27.90,-48.08
+
+## NetCDF, GeoTIFF, and RGB figure outputs
+output_geolocation=True
+output_geometry=True
+rgb_rhot=False
+rgb_rhos=True
+map_l2w=False
+l2r_export_geotiff=False
+l2w_export_geotiff=False
+
+## Intermediate file cleanup
+delete_acolite_run_text_files=True
+l1r_delete_netcdf=True
