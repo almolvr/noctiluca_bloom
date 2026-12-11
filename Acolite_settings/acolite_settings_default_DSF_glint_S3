@@ -3,52 +3,40 @@ inputfile=S3A_OL_1_EFR____20240719T124850_20240719T125150_20240920T191440_0179_1
 output=output/s3
 
 
-## L2W output parameters (300m native resolution for EFR, 1200m for ERR)
+## L2W output parameters 
 l2w_parameters=Rrs_*
 
 ## Atmospheric correction (DSF) and sunglint removal
 atmospheric_correction=True
 atmospheric_correction_method=dark_spectrum
 dsf_aot_estimate=tiled
-dsf_residual_glint_correction=True
-dsf_residual_glint_correction_method=default
+
 
 
 ## Ancillary data and cirrus correction
 ancillary_data=True
 min_tgas_aot=0.85
-cirrus_correction=True
-cirrus_range=1350,1390
-cirrus_g_vnir=1.0
-cirrus_g_swir=1.0
 
-## Land, cloud, and negative reflectance masking (adapted for OLCI 1020 nm band)
+## Land, cloud, and negative reflectance masking
 l2w_mask=True
-l2w_mask_wave=1600
-l2w_mask_threshold=0.0215
 l2w_mask_water_parameters=True
 l2w_mask_negative_rhow=True
 l2w_mask_negative_wave_range=400,900
-l2w_mask_cirrus=True
-l2w_mask_cirrus_threshold=0.005
-l2w_mask_cirrus_wave=1373
+
 
 ## Memory management
 l2w_data_in_memory=True
 
-## Output reprojection to regular WGS 84 grid
+## Output projection
 output_projection=True
-#output_projection_epsg=4326
-# Define explicit resolution in degrees (~0.0027 deg ≈ 300m for EFR, or ~0.0108 deg ≈ 1200m for ERR)
-#output_projection_resolution=0.0027,0.0027
 
-## Optional: Crop to your study area (South, West, North, East in decimal degrees)
+
+## Crop to study area limits
 limit=-29.40,-49.60,-27.30,-48.00
 
 ## NetCDF, GeoTIFF, and RGB figure outputs
 output_geolocation=True
 output_geometry=True
-#netcdf_projection=True
 rgb_rhot=False
 rgb_rhos=True
 l2r_export_geotiff=False
